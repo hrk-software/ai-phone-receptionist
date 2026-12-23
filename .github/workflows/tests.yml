@@ -1,0 +1,41 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: python -m pytest
+      - run: python -m lab.attack --calls 1000
+      - run: python -m lab.live --offline
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install it the way the guide says
+        run: |
+          sed "s/change-me/$(openssl rand -hex 24)/; s/desk.example.com/localhost/" .env.example > .env
+          docker compose up --build --detach
+          for i in $(seq 30); do curl --silent --fail --insecure https://localhost/health && break; sleep 2; done
+      - name: Use it over HTTPS
+        run: |
+          token=$(grep OWNER_TOKEN .env | cut -d= -f2)
+          ask() { curl --silent --show-error --fail --insecure -H "Authorization: Bearer $token" -H "Content-Type: application/json" "$@"; }
+          key=$(ask https://localhost/owner/businesses -d '{"name": "Test Shop"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["key"])')
+          ask "https://localhost/owner/business/$key" > /dev/null
+          docker compose restart app && sleep 8
+          ask https://localhost/owner/me | grep "$key"
+          docker compose exec -T app python -m receptionist.admin backup /data/copy.db
+          test "$(curl --silent --insecure --output /dev/null --write-out '%{http_code}' https://localhost/businesses)" = 401
+      - if: failure()
+        run: docker compose logs

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner's console</title><link rel="stylesheet" href="/pages/style.css"></head>
+<body><header><h1>Owner's console</h1><a href="/">Call page</a></header>
+<form id="login" class="login"><label>Owner token<input id="token" type="password" autocomplete="current-password"></label><button>Open</button></form>
+<nav id="nav" hidden><select id="business" aria-label="Business"></select>
+<button data-tab="setup">Setup</button><button data-tab="calls" aria-current="true">Calls</button><button data-tab="calendar">Calendar</button><button data-tab="settings">Settings</button></nav>
+<p id="note" class="notice" role="status"></p>
+<main id="setup" hidden><section><h2>Ready to take calls?</h2><div id="ready"></div></section>
+<section id="connect"><h2>Connect the phone number</h2><p class="dim">In Twilio, open the number and paste these in. Both use POST.</p>
+<label>A call comes in<input id="hook" readonly></label><label>Call status changes<input id="hook2" readonly></label></section>
+<section class="manager"><h2>Owner's login</h2><p class="dim">Gives this owner their own login. They see only their business. A new login turns off the old one.</p><button id="login2">Make a new login</button><p id="newLogin"></p></section>
+<section class="manager"><h2>Add a client</h2><form id="addForm"><label>Business name<input id="addName" required maxlength="80"></label><label>Start from<select id="addLike"></select></label><p class="dim">It starts paused with example prices. Check every price before you turn it on.</p><button>Add client</button></form></section>
+<section class="manager"><h2>Remove this client</h2><p class="dim">Deletes the business, its calls and its appointments for good. Pause it first.</p><button id="remove" class="danger">Remove client</button></section></main>
+<main id="calls" hidden><section><h2>Calls</h2><ul id="list" class="calls"></ul></section>
+<section id="detail" hidden><h2 id="title"></h2><div id="booked"></div><div id="events"></div></section></main>
+<main id="calendar" hidden><section><h2>Upcoming appointments</h2><div id="upcoming"></div></section>
+<section><h2>Times you're not available</h2><form id="closeForm" class="row"><label>Day and hour<input id="closeAt" type="datetime-local" step="3600" required></label><button>Block this time</button></form><div id="closed"></div></section></main>
+<main id="settings" hidden><form id="form" class="wide"><section><h2>Business</h2>
+<div class="row"><label>Name<input name="name" required maxlength="80"></label><label>Town<input name="town" required maxlength="80"></label></div>
+<div class="row"><label>Receptionist's name<input name="agent" required maxlength="40"></label><label>Your phone, for a text after each call<input name="owner_phone" inputmode="tel" maxlength="20"></label></div>
+<label class="tick"><input name="text_callers" type="checkbox"> Text callers their booking. Turn on only if callers agree to texts.</label>
+<label class="tick"><input name="paused" type="checkbox"> Pause. Callers hear that you can't take their call.</label>
+<div class="row"><label>Voice<select name="voice"></select></label><label>Most calls in a day<input name="calls_a_day" type="number" min="1" max="10000" required></label></div></section>
+<section><h2>Hours</h2><fieldset id="days"><legend class="dim">Days open</legend></fieldset>
+<div class="row"><label>Opens<select name="open"></select></label><label>Closes<select name="close"></select></label></div></section>
+<section><h2>Prices it may quote</h2><p class="dim">It never says a price that isn't here. Leave the price empty if you quote after a visit.</p><div id="services"></div><button type="button" id="add" class="plain">Add a service</button></section>
+<section><h2>What it may tell callers</h2><label>Facts, one per line<textarea name="facts" rows="4"></textarea></label><label>Words that mark a call urgent, one per line<textarea name="urgent" rows="4"></textarea></label></section>
+<button>Save settings</button></form></main>
+<script src="/pages/console.js"></script></body></html>

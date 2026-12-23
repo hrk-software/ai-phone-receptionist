@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_URL: https://${DOMAIN:?set DOMAIN in .env}
+      OWNER_TOKEN: ${OWNER_TOKEN:?set OWNER_TOKEN in .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_NUMBER: ${TWILIO_NUMBER:-}
+      # Trust the web server below to say who is really calling.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - data:/data
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN} --to app:8000
+    ports: ["80:80", "443:443"]
+    volumes:
+      - certificates:/data
+    depends_on: [app]
+volumes:
+  data:
+  certificates:

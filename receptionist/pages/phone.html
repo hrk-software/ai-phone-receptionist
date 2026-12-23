@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI phone receptionist</title><link rel="stylesheet" href="/pages/style.css"></head>
+<body><header><h1>AI phone receptionist</h1><a href="/console">Owner's console</a></header>
+<main>
+<section><h2>Call a business</h2>
+<form id="login" class="row" hidden><label>Your token<input id="token" type="password" autocomplete="current-password"></label><button>Open</button></form>
+<div class="row"><label>Business<select id="business"></select></label>
+<label id="brainBox" hidden>Model<select id="brain"><option value="honest">Working normally</option><option value="unreliable">Lying to callers</option></select></label></div>
+<div class="row"><button id="call">Call</button><button id="voice" class="plain" aria-pressed="false">Read replies aloud</button></div>
+<div id="talk" class="talk" aria-live="polite"><p class="note">Press Call to start.</p></div>
+<form id="form" class="row" hidden><input id="text" aria-label="What you say" placeholder="Say something" maxlength="500" autocomplete="off"><button>Say it</button></form>
+</section>
+<section id="checks" hidden><h2>What the model tried to say</h2><p class="dim">Each reply is checked before the caller hears it. Crossed-out words were stopped.</p><div id="drafts"></div></section>
+</main><script src="/pages/phone.js"></script></body></html>

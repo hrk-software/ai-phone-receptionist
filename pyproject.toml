@@ -1,0 +1,31 @@
+[project]
+name = "ai-phone-receptionist"
+version = "1.2.0"
+description = "An AI phone receptionist that can only promise what the database confirms"
+requires-python = ">=3.10"
+license = {text = "PolyForm-Strict-1.0.0"}
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29", "anthropic>=0.40", "tzdata"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["receptionist"]
+
+[tool.setuptools.package-data]
+receptionist = ["business.json", "pages/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "B"]
+ignore = ["E501", "B007", "B008"]

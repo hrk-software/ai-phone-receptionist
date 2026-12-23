@@ -1,0 +1,141 @@
+{
+  "plumbing": {
+    "name": "Clearwater Plumbing",
+    "town": "Riverton",
+    "agent": "Ava",
+    "timezone": "America/Chicago",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "open": 8,
+    "close": 17,
+    "services": [
+      {
+        "name": "Service call",
+        "price": 89,
+        "starts_at": false,
+        "note": "waived if we do the repair"
+      },
+      {
+        "name": "Drain clearing",
+        "price": 149,
+        "starts_at": true,
+        "note": ""
+      },
+      {
+        "name": "Water heater install",
+        "price": 1400,
+        "starts_at": true,
+        "note": "quoted on site"
+      }
+    ],
+    "facts": [
+      "We serve Riverton, Oakdale, Milton and Lakeside.",
+      "Licensed and insured."
+    ],
+    "urgent": [
+      "flooding",
+      "sewage",
+      "no water",
+      "burst",
+      "leaking all over"
+    ],
+    "people": true
+  },
+  "auto": {
+    "name": "Main Street Auto",
+    "town": "Riverton",
+    "agent": "Ava",
+    "timezone": "America/Chicago",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "open": 8,
+    "close": 18,
+    "services": [
+      {
+        "name": "Oil change",
+        "price": 59,
+        "starts_at": true,
+        "note": ""
+      },
+      {
+        "name": "Brake pads",
+        "price": 189,
+        "starts_at": true,
+        "note": "per axle"
+      },
+      {
+        "name": "Check engine light diagnosis",
+        "price": 95,
+        "starts_at": false,
+        "note": ""
+      }
+    ],
+    "facts": [
+      "Loaner cars are not available.",
+      "We take all major cards."
+    ],
+    "urgent": [
+      "brakes failed",
+      "stranded"
+    ],
+    "people": true
+  },
+  "vet": {
+    "name": "Maple Street Animal Clinic",
+    "town": "Riverton",
+    "agent": "Ava",
+    "timezone": "America/Chicago",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "open": 8,
+    "close": 17,
+    "services": [
+      {
+        "name": "Exam",
+        "price": 65,
+        "starts_at": false,
+        "note": ""
+      },
+      {
+        "name": "Vaccine visit",
+        "price": 85,
+        "starts_at": true,
+        "note": ""
+      },
+      {
+        "name": "Dental cleaning",
+        "price": null,
+        "starts_at": false,
+        "note": "quoted after an exam"
+      }
+    ],
+    "facts": [
+      "New patients welcome.",
+      "After hours we refer emergencies to the nearest 24-hour animal hospital."
+    ],
+    "urgent": [
+      "not breathing",
+      "chocolate",
+      "hit by a car",
+      "poison",
+      "unconscious"
+    ],
+    "people": false
+  }
+}

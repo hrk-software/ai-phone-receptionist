@@ -1,0 +1,38 @@
+:root{--bg:#f4f1ea;--ink:#1d2a2f;--dim:#5b6a6e;--line:#d3cdbf;--card:#fffdf8;--teal:#0f5c5c;--stop:#a8321f;--stopbg:#fbe9e4;--ok:#1e6b45;--okbg:#e5f2e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}h2{font-size:16px;margin:0 0 10px}
+a{color:var(--teal)}p{margin:0}.dim{color:var(--dim);font-size:14px}
+main{max-width:1080px;margin:auto;padding:24px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid #9aa5a3;background:#fff;padding:8px 12px;max-width:100%}
+button{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+button.plain{background:none;color:var(--teal)}
+:focus-visible{outline:3px solid #e0a030;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.row input,.row select{flex:1 1 150px;min-width:0}
+label{font-size:14px;color:var(--dim);display:grid;gap:4px;flex:1 1 180px}
+.talk{display:flex;flex-direction:column;gap:8px;min-height:260px;margin:12px 0}
+.talk p,.said{padding:9px 13px;border-radius:12px;background:#ece7db;max-width:88%;align-self:flex-start;overflow-wrap:anywhere}
+.talk .me{background:var(--teal);color:#fff;align-self:flex-end}
+.talk .note{background:none;padding:0;color:var(--dim);font-size:14px;max-width:none}
+.check{border-top:1px solid var(--line);padding:12px 0}.check:first-of-type{border-top:0}
+.check del{background:var(--stopbg);color:var(--stop)}.check .why{color:var(--stop);font-weight:600;font-size:14px}
+.check .pass{color:var(--ok);font-weight:600;font-size:14px}
+ul.calls{list-style:none;margin:0;padding:0}ul.calls button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--ink);font-weight:400;padding:10px 4px;display:flex;justify-content:space-between;gap:12px}
+ul.calls button[aria-current=true]{background:var(--okbg)}
+.tag{font-size:13px;font-weight:600;border-radius:6px;padding:1px 7px;white-space:nowrap}.tag.stop{background:var(--stopbg);color:var(--stop)}.tag.ok{background:var(--okbg);color:var(--ok)}
+[hidden]{display:none!important}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:16px}header{padding:16px}.talk{min-height:160px}}
+nav{display:flex;flex-wrap:wrap;gap:8px;max-width:1080px;margin:20px auto 0;padding:0 24px}
+nav button{background:none;color:var(--ink);border-color:transparent}nav button[aria-current=true]{background:var(--ink);color:#fff}
+.login{display:flex;gap:8px;align-items:end;max-width:420px;margin:48px auto 0;padding:0 24px}
+.notice{max-width:1080px;margin:12px auto 0;padding:0 24px;min-height:24px;color:var(--dim)}.notice.bad{color:var(--stop);font-weight:600}
+.wide{grid-column:1/-1;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}.wide>button{justify-self:start}
+textarea{font:inherit;width:100%;border-radius:8px;border:1px solid #9aa5a3;padding:8px 12px;resize:vertical}
+input,select{width:100%}nav select{width:auto}fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.tick,fieldset label{display:flex;gap:8px;align-items:center;flex:none;color:var(--ink);font-size:16px;min-height:44px}.tick input,fieldset input{width:20px;min-height:20px;height:20px;flex:none}
+.service{display:grid;grid-template-columns:2fr 1fr;gap:8px;border-top:1px solid var(--line);padding:12px 0}.service .end{display:flex;justify-content:space-between;grid-column:1/-1;align-items:center}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.item button{flex:none}
+@media(max-width:760px){nav,.notice,.login{padding:0 16px}}
+.danger{background:var(--stop);border-color:var(--stop)}#newLogin{margin-top:12px;overflow-wrap:anywhere;font-weight:600}#setup label{margin:10px 0}#setup .pass,#setup .why{margin:6px 0;font-weight:600}.pass{color:var(--ok)}.why{color:var(--stop)}
